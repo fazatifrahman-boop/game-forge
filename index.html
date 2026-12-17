@@ -13,21 +13,49 @@
       color-scheme: dark;
       --bg: #090b14;
       --panel: #111522;
-      --muted: #9aa2b8;
+      --muted: #dce4d5;
       --text: #f5f6fb;
       --line: rgba(255,255,255,.1);
-      --accent: #bdff36;
+      --accent: #b7f36b;
     }
     * { box-sizing: border-box; }
     body {
+      position: relative;
+      isolation: isolate;
       margin: 0;
       min-width: 320px;
       background:
-        radial-gradient(ellipse at 74% -12%, rgba(114,83,255,.2), transparent 38rem),
-        radial-gradient(ellipse at 4% 24%, rgba(189,255,54,.08), transparent 28rem),
-        var(--bg);
+        radial-gradient(ellipse at 76% 4%, rgba(108,79,164,.28), transparent 38rem),
+        radial-gradient(ellipse at 8% 30%, rgba(223,189,112,.13), transparent 30rem),
+        radial-gradient(ellipse at 83% 86%, rgba(77,67,118,.2), transparent 34rem),
+        linear-gradient(145deg, #090a12 0%, #131522 52%, #090a12 100%);
+      background-attachment: fixed;
       color: var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background-image: radial-gradient(rgba(244,222,171,.24) .75px, transparent 1px);
+      background-size: 34px 34px;
+      content: "";
+      opacity: .24;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+    }
+    body::after {
+      position: fixed;
+      z-index: -1;
+      top: 8rem;
+      right: -18vw;
+      width: min(60vw, 760px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(223,189,112,.12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(223,189,112,.025), 0 0 0 92px rgba(223,189,112,.02), 0 0 0 164px rgba(108,79,164,.045);
+      content: "";
+      pointer-events: none;
     }
     button, input { font: inherit; }
     button { color: inherit; }
@@ -48,7 +76,7 @@
       place-items: center;
       border-radius: 11px;
       background: var(--accent);
-      color: #10130b;
+      color: #15120b;
       font-size: 19px;
       font-weight: 950;
       transform: skew(-7deg);
@@ -75,9 +103,9 @@
       text-transform: uppercase;
     }
     .eyebrow::before { content: ""; width: 18px; height: 2px; background: currentColor; }
-    h1 { max-width: 720px; margin: 16px 0 12px; font-size: clamp(42px, 7vw, 76px); line-height: .98; letter-spacing: -.075em; }
-    h1 em { color: var(--accent); font-style: normal; }
-    .hero-copy { max-width: 570px; margin: 0; color: #afb6c9; font-size: 16px; line-height: 1.65; }
+    h1 { max-width: 720px; margin: 16px 0 12px; font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; font-size: clamp(46px, 7.2vw, 80px); font-weight: 500; line-height: .98; letter-spacing: -.045em; }
+    h1 em { color: var(--accent); font-style: italic; }
+    .hero-copy { max-width: 570px; margin: 0; color: #eef1eb; font-size: 16px; line-height: 1.65; }
     .collection {
       justify-self: end;
       width: 210px;
@@ -99,15 +127,15 @@
       border: 1px solid var(--line);
       border-radius: 999px;
       background: transparent;
-      color: #b7bdd0;
+      color: #e8eee4;
       cursor: pointer;
       font-size: 12px;
       font-weight: 700;
       transition: .18s ease;
     }
-    .filter:hover, .filter.active { border-color: var(--accent); background: rgba(189,255,54,.1); color: var(--accent); }
+    .filter:hover, .filter.active { border-color: var(--accent); background: rgba(183,243,107,.12); color: var(--accent); }
     .search { position: relative; width: min(245px, 100%); }
-    .search span { position: absolute; top: 50%; left: 13px; color: #878fa6; transform: translateY(-50%); }
+    .search span { position: absolute; top: 50%; left: 13px; color: var(--accent); transform: translateY(-50%); }
     .search input {
       width: 100%;
       padding: 10px 13px 10px 37px;
@@ -118,7 +146,8 @@
       color: var(--text);
       font-size: 12px;
     }
-    .search input:focus { border-color: rgba(189,255,54,.65); }
+    .search input:focus { border-color: rgba(183,243,107,.8); }
+    .search input::placeholder { color: #dce4d5; }
     .section-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 10px 0 15px; }
     .section-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.04em; }
     .section-heading span { color: var(--muted); font-size: 12px; }
@@ -134,8 +163,8 @@
     .game-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.24); box-shadow: 0 18px 34px rgba(0,0,0,.22); }
     .game-card[hidden] { display: none; }
     .game-art {
-      --game: #bdff36;
-      --wash: rgba(189,255,54,.15);
+      --game: #b7f36b;
+      --wash: rgba(183,243,107,.15);
       position: relative;
       display: flex;
       align-items: center;
@@ -168,13 +197,13 @@
       box-shadow: inset 0 0 20px color-mix(in srgb, var(--game) 10%, transparent), 0 8px 26px rgba(0,0,0,.25);
       font-size: 31px;
     }
-    .logo-name { max-width: 190px; color: var(--game); font-size: clamp(17px, 2vw, 21px); font-weight: 950; line-height: 1.02; letter-spacing: -.055em; text-shadow: 0 2px 18px color-mix(in srgb, var(--game) 30%, transparent); }
-    .logo-name small { display: block; margin-top: 5px; color: rgba(255,255,255,.58); font-size: 9px; font-weight: 800; letter-spacing: .2em; }
+    .logo-name { max-width: 190px; color: var(--text); font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; font-size: clamp(17px, 2vw, 21px); font-weight: 700; line-height: 1.02; letter-spacing: .025em; }
+    .logo-name small { display: block; margin-top: 5px; color: var(--accent); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .2em; }
     .game-info { padding: 14px 16px 15px; border-top: 1px solid rgba(255,255,255,.055); }
     .game-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .game-meta h3 { overflow: hidden; margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.025em; text-overflow: ellipsis; white-space: nowrap; }
-    .tag { flex: 0 0 auto; padding: 4px 7px; border-radius: 999px; background: rgba(255,255,255,.07); color: #bac1d2; font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-    .game-info p { min-height: 38px; margin: 9px 0 13px; color: #9da5ba; font-size: 11px; line-height: 1.55; }
+    .game-meta h3 { overflow: hidden; margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; font-size: 17px; font-weight: 600; letter-spacing: -.015em; text-overflow: ellipsis; white-space: nowrap; }
+    .tag { flex: 0 0 auto; padding: 4px 7px; border-radius: 999px; background: rgba(255,255,255,.07); color: #edf2e8; font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .game-info p { min-height: 38px; margin: 9px 0 13px; color: #e2e8df; font-size: 11px; line-height: 1.55; }
     .play-button {
       display: flex;
       width: 100%;
@@ -189,11 +218,11 @@
       font-weight: 800;
       transition: .18s ease;
     }
-    .play-button:hover { border-color: var(--accent); background: rgba(189,255,54,.1); color: var(--accent); }
+    .play-button:hover { border-color: var(--accent); background: rgba(183,243,107,.12); color: var(--accent); }
     .play-button span:last-child { font-size: 15px; }
     .empty { display: none; grid-column: 1 / -1; padding: 36px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; }
     .empty.visible { display: block; }
-    footer { display: flex; justify-content: space-between; gap: 20px; padding: 19px 0 28px; border-top: 1px solid var(--line); color: #7f879d; font-size: 11px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 19px 0 28px; border-top: 1px solid var(--line); color: #dce4d5; font-size: 11px; }
     .player {
       position: fixed;
       z-index: 10;
@@ -204,7 +233,7 @@
     }
     .player.open { display: flex; }
     .player-bar { display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: #10131d; }
-    .player-label { overflow: hidden; font-size: 13px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+    .player-label { overflow: hidden; font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; font-size: 15px; font-weight: 600; letter-spacing: .01em; text-overflow: ellipsis; white-space: nowrap; }
     .player-actions { display: flex; flex: 0 0 auto; gap: 8px; }
     .player-actions button, .player-actions a { display: inline-flex; min-height: 35px; align-items: center; justify-content: center; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: #191e2b; cursor: pointer; font-size: 11px; font-weight: 750; }
     .player-actions button:hover, .player-actions a:hover { border-color: var(--accent); color: var(--accent); }
@@ -296,7 +325,7 @@
         </article>
         <article class="game-card" data-category="driving" data-title="Kukurin Rider 4D">
           <div class="game-art" style="--game:#ff8fcb;--wash:rgba(255,143,203,.17)"><div class="game-logo"><span class="logo-icon" aria-hidden="true">🛵</span><div class="logo-name">KUKURIN<small>RIDER 4D</small></div></div></div>
-          <div class="game-info"><div class="game-meta"><h3>Kukurin Rider 4D</h3><span class="tag">Driving</span></div><p>Zip around town on your scooter, deliver orders, and unlock faster rides.</p><button class="play-button" type="button" data-src="kukurin-rider-4d.html" data-name="Kukurin Rider 4D"><span>Play now</span><span aria-hidden="true">↗</span></button></div>
+          <div class="game-info"><div class="game-meta"><h3>Kukurin Rider 4D</h3><span class="tag">Driving</span></div><p>Zip around town on your scooter, deliver orders, and unlock faster rides.</p><button class="play-button" type="button" data-src="pitch-legends/kukurin-rider-4d.html" data-name="Kukurin Rider 4D"><span>Play now</span><span aria-hidden="true">↗</span></button></div>
         </article>
         <article class="game-card" data-category="driving action" data-title="Street to Skyline">
           <div class="game-art" style="--game:#ffd76b;--wash:rgba(255,215,107,.17)"><div class="game-logo"><span class="logo-icon" aria-hidden="true">🌆</span><div class="logo-name">STREET<small>TO SKYLINE</small></div></div></div>
