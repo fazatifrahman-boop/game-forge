@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>City Driver 4D</title>
+<link rel="stylesheet" href="css/style.css"></head><body>
+<canvas id="c"></canvas>
+
+<section id="title" class="scr on">
+  <h1>CITY<br>DRIVER 4D</h1><p class="coins"></p>
+  <button class="big" data-go="hud">DRIVE</button>
+  <div><button data-go="shop">Car Shop</button><button data-go="garage">Garage</button></div>
+  <small>W / S gas and brake · A / D steer, or drag the steering wheel with the mouse · Space handbrake · C change camera · F toggle 4D effects · Esc menu</small>
+</section>
+
+<section id="shop" class="scr"><h2>Car Shop</h2><p class="coins"></p><div id="shopList" class="grid"></div><button data-go="title">Back</button></section>
+<section id="garage" class="scr"><h2>Garage</h2><p class="coins"></p><div id="gbox"></div><button data-go="title">Done</button></section>
+
+<div id="hud">
+  <div id="spd"></div><div id="cockpit"><i class="pl"></i><i class="pr"></i><i class="mir"></i></div>
+  <div id="top"><span class="coins"></span><span id="stars"></span></div>
+  <button id="menu" class="hud-menu" data-go="title">Menu</button>
+  <canvas id="mm" width="160" height="160"></canvas>
+  <div id="kmh">0</div><div id="hint"></div>
+  <div id="banner"></div>
+  <svg id="wheel" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#111" stroke-width="12"/><circle cx="60" cy="60" r="44" fill="none" stroke="#555" stroke-width="2"/><path d="M60 60V12M60 60L18 84M60 60L102 84" stroke="#222" stroke-width="9"/><circle cx="60" cy="60" r="13" fill="#d33"/><rect x="56" y="5" width="8" height="14" fill="#fff"/></svg>
+</div>
+<div id="jail"><div class="bars"></div><div class="jt"><h2>BUSTED</h2><p>You were taken to jail.</p><p id="jmsg"></p><p>Release in <b id="jt">6</b></p></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body></html>

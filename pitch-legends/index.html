@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Pitch Legends 3D</title>
+<link rel="stylesheet" href="css/style.css"></head><body>
+<canvas id="c"></canvas>
+
+<section id="title" class="scr on">
+  <h1>PITCH<br>LEGENDS</h1><p class="coins"></p>
+  <button class="big" data-go="clubs">START</button>
+  <div><button data-go="shop">Player Shop</button><button data-go="dress">Dressing Room</button></div>
+  <aside class="key-guide" aria-label="Laptop keyboard controls">
+    <h2>Keyboard controls</h2>
+    <div><kbd>W A S D</kbd><span>Move</span></div>
+    <div><kbd>ARROWS</kbd><span>Move</span></div>
+    <div><kbd>SPACE / J</kbd><span>Shoot (hold to charge)</span></div>
+    <div><kbd>E / I</kbd><span>Pass</span></div>
+    <div><kbd>SHIFT</kbd><span>Sprint</span></div>
+    <div><kbd>K</kbd><span>Slide</span></div>
+    <div><kbd>L</kbd><span>Dribble</span></div>
+  </aside>
+</section>
+
+<section id="clubs" class="scr"><h2>Choose your club</h2><div id="clubList" class="grid"></div><button data-go="title">Back</button></section>
+
+<section id="modes" class="scr"><h2>Game mode</h2>
+  <div class="grid">
+    <div class="card" data-mode="attack"><h3>VS Attack</h3><p>90 seconds. You attack, the rival only defends. Score as many as you can.</p></div>
+    <div class="card" data-mode="h2h"><h3>Head to Head</h3><p>A full match against a rival club. They attack too.</p></div>
+  </div><button data-go="clubs">Back</button></section>
+
+<section id="shop" class="scr"><h2>Player Shop</h2><p class="coins"></p><p id="squad"></p><div id="shopList" class="grid"></div><button data-go="title">Back</button></section>
+
+<section id="dress" class="scr"><h2>Dressing Room</h2>
+  <div><button class="ktab" data-k="0">Home</button><button class="ktab" data-k="1">Away</button><button class="ktab" data-k="2">Third</button></div>
+  <canvas id="prev" width="200" height="170"></canvas>
+  <div class="form">
+    <label>Club name <input id="cname" maxlength="16"></label>
+    <label>Shirt <input type="color" id="c1"></label>
+    <label>Pattern <input type="color" id="c2"></label>
+    <label>Shorts <input type="color" id="c3"></label>
+    <label>Style <select id="pat"><option>plain</option><option>stripes</option><option>hoops</option><option>half</option></select></label>
+  </div>
+  <p>Choose My Club on the club screen to play in your kits.</p><button data-go="title">Done</button></section>
+
+<section id="result" class="scr"><h2 id="rTitle"></h2><h3 id="rScore"></h3><p id="rCoins"></p>
+  <div><button data-go="clubs">Play again</button><button data-go="shop">Player Shop</button><button data-go="title">Menu</button></div></section>
+
+<div id="hud">
+  <div id="score"><span id="sc"></span></div>
+  <div id="stam"><i></i></div><div id="chg"><i></i></div>
+  <div id="banner"></div>
+  <button id="menu" class="sm">Menu</button><button id="skip" class="sm">Skip intro</button>
+  <div id="joy"><div id="knob"></div></div>
+  <button class="ab" id="shoot" data-a="shoot">SHOOT</button>
+  <button class="ab" id="pass" data-a="pass">PASS</button>
+  <button class="ab" id="sprint" data-a="sprint">SPRINT</button>
+  <button class="ab" id="slide" data-a="slide">SLIDE</button>
+  <button class="ab" id="drib" data-a="drib">DRIBBLE</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body></html>

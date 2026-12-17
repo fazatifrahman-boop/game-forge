@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ocean Captain</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#07131f;font-family:'Chakra Petch',system-ui,sans-serif;color:#eaf4fb}
+canvas{display:block}#cv{position:fixed;inset:0}.hide{display:none!important}
+.panel{position:fixed;background:rgba(7,19,31,.58);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:10px 16px;line-height:1.7;font-size:14px}
+.panel b{font-size:24px;font-weight:600;margin-right:4px}
+#left{left:18px;bottom:60px}#right{right:18px;bottom:60px;text-align:right}
+.bar{display:block;width:150px;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}.bar u{display:block;height:100%;width:0;background:#5fe3ff}
+#bw{position:fixed;top:16px;left:0;right:0;text-align:center;pointer-events:none}
+#banner{display:inline-block;padding:9px 34px;border-radius:40px;font-size:26px;font-weight:700;letter-spacing:.14em;border:2px solid;background:rgba(7,19,31,.65)}
+.b-amber{color:#ffb347;border-color:#ffb347}.b-cyan{color:#5fe3ff;border-color:#5fe3ff}.b-green{color:#6dff9c;border-color:#6dff9c}
+#mon{position:fixed;top:20px;left:20px;font-size:22px;font-weight:700;color:#ffd36b}
+#mini{position:fixed;top:20px;right:20px;width:170px;height:170px;border-radius:14px;border:1px solid rgba(255,255,255,.25)}
+#warn{position:fixed;top:92px;left:50%;transform:translateX(-50%);padding:10px 24px;border-radius:12px;font-weight:700;font-size:18px;background:rgba(120,10,10,.8);border:1px solid #ff6b6b;text-align:center;max-width:80vw}
+#warn.ok{background:rgba(10,90,50,.8);border-color:#6dff9c}#warn.info{background:rgba(7,19,31,.78);border-color:#5fe3ff}
+#prog{position:fixed;bottom:130px;left:50%;transform:translateX(-50%);width:320px;text-align:center;font-size:14px}
+#prog i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}#prog u{display:block;height:100%;width:0;background:#6dff9c}
+#help{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:12.5px;opacity:.75;padding:0 10px}
+#hornBtn{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);z-index:12;margin:0;padding:9px 22px;border:1px solid rgba(95,227,255,.65);border-radius:24px;background:rgba(7,19,31,.86);color:#eaf4fb;letter-spacing:.08em}
+#hornBtn:hover{background:#12384b;color:#5fe3ff}
+#hornBtn span{margin-left:6px;color:#ffd36b}
+#arrow{display:inline-block;font-size:26px;transition:transform .1s}
+#flash{position:fixed;inset:0;background:#dfe9ff;opacity:0;pointer-events:none}
+#menu,#result,#bigmap{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(0deg,rgba(4,10,18,.92),rgba(4,10,18,0) 70%)}
+#result,#bigmap{align-items:center;background:rgba(4,10,18,.78)}
+.mw{width:min(980px,94vw);padding:0 0 22px}.top{display:flex;justify-content:space-between;align-items:baseline}
+h1{font-size:42px;font-weight:700}h2{font-size:22px;margin:4px 0 12px;font-weight:600;color:#ffd36b}#money{font-size:26px;font-weight:700;color:#ffd36b}
+#cards{display:flex;gap:12px;flex-wrap:wrap}
+.card{flex:1;min-width:200px;background:rgba(7,19,31,.75);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;cursor:pointer;transition:.15s}
+.card:hover{transform:translateY(-3px);border-color:#5fe3ff}.card.sel{border-color:#ffb347}.card h3{font-size:19px;margin-bottom:4px}.card p{font-size:13.5px;opacity:.85}.card .pr{margin-top:8px;font-weight:700;color:#ffd36b}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,rgba(4,10,18,.35),rgba(4,10,18,.8))}
+#start h1{font-size:clamp(44px,9vw,92px);letter-spacing:.02em;text-shadow:0 4px 30px rgba(0,0,0,.6)}#start p{font-size:18px;opacity:.9;margin-top:6px}
+#start button{font-size:24px;padding:16px 64px;margin:28px 0 0;border-radius:40px;box-shadow:0 8px 30px rgba(255,179,71,.35)}
+#mm,#bm{background:#0a2236;border-radius:14px;border:1px solid rgba(255,255,255,.2);max-width:100%;cursor:pointer}
+#minfo{margin-top:8px;font-size:15px;min-height:26px}
+button{font:inherit;font-weight:700;padding:11px 26px;border-radius:12px;border:0;background:#ffb347;color:#1a1204;cursor:pointer;margin:10px 10px 0 0}button.g{background:rgba(255,255,255,.14);color:#fff}button:disabled{opacity:.35;cursor:default}
+.rb{width:min(470px,92vw);background:rgba(7,19,31,.94);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:26px;line-height:1.8}.rb h2{font-size:28px;margin:0 0 8px}.rb div{display:flex;justify-content:space-between}.rb .t{font-size:24px;font-weight:700;color:#ffd36b;border-top:1px solid rgba(255,255,255,.2);margin-top:8px;padding-top:6px}
+</style></head><body>
+<div id="cv"></div>
+<div id="hud" class="hide">
+ <div id="bw"><span id="banner" class="b-amber">BOARDING</span></div>
+ <div id="mon"></div><canvas id="mini" width="170" height="170"></canvas><div id="warn" class="hide"></div>
+ <div id="prog"><span id="pt"></span><i><u id="pb"></u></i></div>
+ <div class="panel" id="left">SPEED <b id="spd">0</b>knots<br>THROTTLE<span class="bar"><u id="thr"></u></span><span id="ts"></span></div>
+ <div class="panel" id="right"><span id="arrow">▲</span> <b id="dst">0</b>km<br><span id="dn"></span><br>HEADING <b id="hdg">0</b>°</div>
+ <div id="help">W/S throttle · A/D rudder · Space all stop · H horn · C bridge view · M big map · T time ×3 · Slow below 5 m/s inside the glowing ring to dock</div>
+ <button id="hornBtn" onclick="soundHorn()" aria-label="Sound the ship's horn">HORN <span>H</span></button>
+</div>
+<div id="flash"></div>
+<div id="start"><div class="st"><h1>Ocean Captain</h1><p>Sail cruise liners and cargo ships between ports around the world.</p><button onclick="begin()">Start</button></div></div>
+<div id="menu" class="hide"><div class="mw"><div class="top"><h1>Ocean Captain</h1><div id="money"></div></div><h2 id="mt"></h2><div id="cards"></div><canvas id="mm" width="760" height="420" class="hide"></canvas><div id="minfo"></div><div id="mfoot"></div></div></div>
+<div id="result" class="hide"><div class="rb" id="rb"></div></div>
+<div id="bigmap" class="hide"><div><canvas id="bm" width="760" height="520"></canvas><div style="text-align:center"><button class="g" onclick="toggleMap()">Close map</button></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const R=THREE,$=id=>document.getElementById(id),PI=Math.PI;
+const rng=(s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(11);
+let save={money:0,owned:['cruise'],at:0};
+try{const s=JSON.parse(localStorage.getItem('oceancaptain'));if(s&&s.owned)save=s}catch(e){}
+const store=()=>{try{localStorage.setItem('oceancaptain',JSON.stringify(save))}catch(e){}};
+const SPEC={
+ cruise:{name:'Cruise Liner',price:0,L:84,W:13,max:22,k:.08,turn:.2,pax:60,base:1800,per:30,cam:125,cp:[0,17.5,-30],d:'60 passengers. Smooth and stately.'},
+ yacht:{name:'Luxury Yacht',price:3000,L:26,W:6,max:41,k:.35,turn:.55,pax:6,base:1500,per:200,cam:44,cp:[0,5.6,-4],d:'6 guests. Fast and agile.'},
+ cargo:{name:'Container Ship',price:5000,L:76,W:12,max:17,k:.05,turn:.14,pax:0,base:4200,per:0,cam:115,cp:[0,16,27],d:'Heavy cargo. Very slow to stop.'},
+ mega:{name:'Mega Cruise',price:14000,L:120,W:18,max:27,k:.06,turn:.17,pax:90,base:2500,per:55,cam:170,cp:[0,25,-46],d:'90 passengers. The biggest, best pay.'}};
+const COL={cruise:0x2a6df4,yacht:0xffffff,cargo:0xc62839,mega:0xf0a30a};
+const PORTS=[{n:'Miami',x:0,z:0,a:1.2},{n:'Rio de Janeiro',x:3300,z:-1400,a:2.5},{n:'Lisbon',x:-2700,z:-3400,a:.3},{n:'Dubai',x:600,z:-5800,a:4},{n:'Sydney',x:-4300,z:1900,a:5.2},{n:'Tokyo',x:4300,z:3500,a:3.4},{n:'Cape Town',x:-900,z:4900,a:2}];
+const S={mode:'menu',ship:'cruise',thr:0,rud:0,dest:-1,storm:0,sf:0,fog:0,ff:0,wave:0,creature:0,creatureX:0,creatureZ:0,creatureH:0,creatureType:'serpent',creatureRadius:28,flash:0,lt:2,nDis:0,disT:999,wT:0,t:0,ts:1,cockpit:false,land:null,sailT:0};
+let P={x:0,z:0,y:0,h:0,v:0,yr:0},K=SPEC.cruise,model,walkers=[],boarded=0,spawned=0,boardT=0,N=1,T=0,bTxt='',AMP=.35,M={},wakeT=0;
+PORTS.forEach(p=>{p.px=Math.cos(p.a);p.pz=Math.sin(p.a);p.h=Math.atan2(p.pz,-p.px)});
+const ringLoc=()=>-(17+K.W/2+4);
+const ringPos=p=>{const x=ringLoc(),c=Math.cos(p.h),s=Math.sin(p.h);return{x:p.x+x*c,z:p.z-x*s}};
+
+/* ---------- renderer / sky ---------- */
+const renderer=new R.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);$('cv').appendChild(renderer.domElement);
+const scene=new R.Scene();scene.fog=new R.FogExp2(0xf6c58f,.0007);
+const cam=new R.PerspectiveCamera(62,innerWidth/innerHeight,.5,14000);scene.add(cam);
+const sunDir=new R.Vector3(.5,.17,-.85).normalize();
+const sky=new R.Mesh(new R.SphereGeometry(9000,32,16),new R.ShaderMaterial({side:R.BackSide,depthWrite:false,fog:false,
+ uniforms:{top:{value:new R.Color(0x1d3b6e)},mid:{value:new R.Color(0xf08a5d)},bot:{value:new R.Color(0xf6c58f)},sun:{value:sunDir}},
+ vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 top,mid,bot,sun;varying vec3 v;void main(){float h=clamp(v.y,0.,1.);vec3 c=mix(bot,mid,smoothstep(0.,.2,h));c=mix(c,top,smoothstep(.12,.75,h));float s=max(dot(v,sun),0.);c+=vec3(1.,.75,.45)*pow(s,22.)*.7+vec3(1.,.92,.75)*pow(s,700.)*3.;gl_FragColor=vec4(c,1.);}'}));
+sky.renderOrder=-1;scene.add(sky);
+const hemi=new R.HemisphereLight(0xffd9b0,0x2a4a5a,.95),sun=new R.DirectionalLight(0xffc790,1.5);sun.position.copy(sunDir).multiplyScalar(500);scene.add(hemi,sun);
+const C={nt:new R.Color(0x1d3b6e),st:new R.Color(0x262c35),nm:new R.Color(0xf08a5d),sm:new R.Color(0x586070),nb:new R.Color(0xf6c58f),sb:new R.Color(0x778090),w:new R.Color(0xffffff),fg:new R.Color(0xb9c2cc)};
+
+/* ---------- ocean ---------- */
+const WV=[[.8,.6,.06,1.1,1.1],[-.4,.9,.11,.6,1.5],[.95,-.3,.19,.3,2],[-.7,-.7,.25,.14,2.6]];
+const wh=(x,z)=>{let h=0;for(const w of WV)h+=w[3]*AMP*Math.sin((x*w[0]+z*w[1])*w[2]+T*w[4]);return h};
+const oU={t:{value:0},amp:{value:.35},off:{value:new R.Vector2()},deep:{value:new R.Color(0x06324d)},shallow:{value:new R.Color(0x1f7a8c)},fogc:{value:new R.Color(0xf6c58f)},fogD:{value:.0007},sunDir:{value:sunDir}};
+const GS=3000/256;
+const ocean=new R.Mesh((()=>{const g=new R.PlaneGeometry(3000,3000,256,256);g.rotateX(-PI/2);return g})(),new R.ShaderMaterial({uniforms:oU,
+ vertexShader:`uniform float t,amp;uniform vec2 off;varying vec3 wp;varying vec3 nr;
+ float wv(vec2 p,vec2 d,float k,float a,float s,inout vec2 g){float ph=dot(p,d)*k+t*s;g+=d*k*a*cos(ph);return a*sin(ph);}
+ void main(){vec2 p=position.xz+off,g=vec2(0.);float h=0.;
+ h+=wv(p,vec2(.8,.6),.06,1.1*amp,1.1,g);h+=wv(p,vec2(-.4,.9),.11,.6*amp,1.5,g);h+=wv(p,vec2(.95,-.3),.19,.3*amp,2.,g);h+=wv(p,vec2(-.7,-.7),.25,.14*amp,2.6,g);
+ wp=vec3(p.x,h,p.y);nr=normalize(vec3(-g.x,1.,-g.y));gl_Position=projectionMatrix*modelViewMatrix*vec4(position.x,h,position.z,1.);}`,
+ fragmentShader:`uniform vec3 deep,shallow,fogc,sunDir;uniform float fogD,amp;varying vec3 wp;varying vec3 nr;
+ void main(){vec3 N=normalize(nr),V=normalize(cameraPosition-wp);float nv=max(dot(N,V),0.),f=pow(1.-nv,4.);vec3 Rf=reflect(-V,N);float sd=max(dot(Rf,sunDir),0.);
+ vec3 c=mix(deep,shallow,clamp(pow(nv,.6)*.45+wp.y*.12,0.,1.));c=mix(c,fogc*.95,f*.75);
+ c+=vec3(1.,.8,.55)*pow(sd,50.)*2.2+vec3(1.,.7,.4)*pow(sd,5.)*.12+vec3(1.)*smoothstep(.9,1.6,wp.y)*.1*amp;
+ float d=length(cameraPosition-wp),fg=1.-exp(-pow(d*fogD,2.));gl_FragColor=vec4(mix(c,fogc,fg),1.);}`}));
+ocean.frustumCulled=false;scene.add(ocean);
+
+/* ---------- islands & ports ---------- */
+const OBS=[];
+function island(x,z,r,hg,flat){const g=new R.CylinderGeometry(r*.4,r,hg,40,8),p=g.attributes.position,c=new Float32Array(p.count*3),q=new R.Color(),o=rng()*99;
+ for(let i=0;i<p.count;i++){let px=p.getX(i),py=p.getY(i),pz=p.getZ(i);const n=1+(flat?.04:.18)*Math.sin(px*.05+o)*Math.cos(pz*.06+o);p.setX(i,px*n);p.setZ(i,pz*n);if(py>-hg/2+.1)p.setY(i,py+(flat?0:Math.sin(px*.09+o)*Math.cos(pz*.08)*hg*.12));
+  const h=p.getY(i)+hg/2-6;if(h<1.6)q.setRGB(.8,.72,.5);else if(h<hg*.62)q.setRGB(.2+.08*rng(),.4+.1*rng(),.18);else q.setRGB(.42,.4,.38);c.set([q.r,q.g,q.b],i*3)}
+ g.setAttribute('color',new R.BufferAttribute(c,3));g.computeVertexNormals();const m=new R.Mesh(g,new R.MeshLambertMaterial({vertexColors:true}));m.position.set(x,hg/2-6,z);scene.add(m);OBS.push({x,z,r:r*.85})}
+const bx=(w,h,d,x,y,z,c,p,o)=>{const m=new R.Mesh(new R.BoxGeometry(w,h,d),new R.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o||{})));m.position.set(x,y,z);(p||scene).add(m);return m};
+function label(t){const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.font='700 54px Chakra Petch,sans-serif';x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#000';x.shadowBlur=12;x.fillText(t,256,64);
+ const s=new R.Sprite(new R.SpriteMaterial({map:new R.CanvasTexture(c),fog:false,transparent:true,depthTest:false}));s.scale.set(160,30,1);return s}
+const beamMat=new R.MeshBasicMaterial({color:0x5fe3ff,transparent:true,opacity:.35,fog:false,depthWrite:false});
+for(const p of PORTS){const g=new R.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.h;scene.add(g);
+ bx(34,4,190,0,1,0,0x9a9da3,g);bx(2,1,190,-16.5,3.2,0,0xf2c230,g);
+ bx(40,16,64,48,8,-30,0xd5dbe3,g);bx(.6,6,60,27.8,8,-30,0x1b2c40,g,{metalness:.9,roughness:.05});bx(40,2,66,48,17,-30,0x5d6672,g);
+ bx(3,30,3,12,17,55,0xd9822b,g);bx(34,2.5,2.5,-4,31,55,0xd9822b,g);bx(4,4,4,8,29,55,0x333,g);
+ for(let i=0;i<8;i++)bx(12,6,6,38,3+3*(i%2),20+i*8,[0xc0392b,0x2e86c1,0xd4ac0d,0x27ae60][i%4],g);
+ for(let z=-85;z<=85;z+=34){bx(.5,9,.5,-14,6.5,z,0x333,g);const l=new R.Mesh(new R.SphereGeometry(.9,8,6),new R.MeshBasicMaterial({color:0xfff0b8}));l.position.set(-14,11.5,z);g.add(l)}
+ const b=new R.Mesh(new R.CylinderGeometry(3,3,320,12,1,true),beamMat);b.position.set(0,160,-80);g.add(b);const lb=label(p.n);lb.position.set(0,70,-60);g.add(lb);
+ const c=Math.cos(p.h),s=Math.sin(p.h);island(p.x+140*c,p.z-140*s,150,26,true);p.q={x:p.x,z:p.z}}
+{const r=rng;let n=0,tries=0;while(n<16&&tries++<500){const x=(r()-.5)*12000,z=(r()-.5)*13400-400,rad=70+r()*120;
+ if(PORTS.some(p=>Math.hypot(p.x-x,p.z-z)<750+rad)||OBS.some(o=>Math.hypot(o.x-x,o.z-z)<o.r+rad+160))continue;island(x,z,rad,22+r()*60);n++}}
+const ring=new R.Mesh(new R.RingGeometry(31,35,48),new R.MeshBasicMaterial({color:0x5fe3ff,transparent:true,side:R.DoubleSide,fog:false,depthWrite:false}));ring.rotation.x=-PI/2;scene.add(ring);
+const ringBeam=new R.Mesh(new R.CylinderGeometry(35,35,60,32,1,true),new R.MeshBasicMaterial({color:0x5fe3ff,transparent:true,opacity:.12,side:R.DoubleSide,fog:false,depthWrite:false}));scene.add(ringBeam);
+/* clouds, rain, wake */
+const cc=document.createElement('canvas');cc.width=cc.height=128;{const x=cc.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,64);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
+const ctex=new R.CanvasTexture(cc),cloudMat=new R.SpriteMaterial({map:ctex,transparent:true,depthWrite:false,color:0xffe6cf,opacity:.85});
+for(let i=0;i<70;i++){const cx=(Math.random()-.5)*12000,cz=(Math.random()-.5)*12000,cy=320+Math.random()*400;for(let j=0;j<6;j++){const s=new R.Sprite(cloudMat),k=260+Math.random()*340;s.scale.set(k,k*.5,1);s.position.set(cx+(Math.random()-.5)*500,cy+(Math.random()-.5)*50,cz+(Math.random()-.5)*300);scene.add(s)}}
+const RN=700,rOff=new Float32Array(RN*3),rPos=new Float32Array(RN*6);for(let i=0;i<RN;i++){rOff[i*3]=(Math.random()-.5)*160;rOff[i*3+1]=Math.random()*90;rOff[i*3+2]=(Math.random()-.5)*160}
+const rainG=new R.BufferGeometry();rainG.setAttribute('position',new R.BufferAttribute(rPos,3));const rain=new R.LineSegments(rainG,new R.LineBasicMaterial({color:0xb8cdff,transparent:true,opacity:.5}));rain.frustumCulled=false;rain.visible=false;scene.add(rain);
+const wake=[];for(let i=0;i<70;i++){const m=new R.Mesh(new R.PlaneGeometry(1,1),new R.MeshBasicMaterial({map:ctex,transparent:true,opacity:0,depthWrite:false}));m.rotation.x=-PI/2;m.userData.l=0;m.visible=false;scene.add(m);wake.push(m)}
+const seaCreature=new R.Group(),creatureSkin=new R.MeshStandardMaterial({color:0x174f50,roughness:.3,metalness:.2}),creatureEye=new R.MeshBasicMaterial({color:0xffc45c});
+function creaturePart(geo,mat,x,y,z,sx,sy,sz){const m=new R.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);seaCreature.add(m);return m}
+creaturePart(new R.SphereGeometry(1,20,16),creatureSkin,0,-4,1,10,5,23);
+creaturePart(new R.SphereGeometry(1,18,14),creatureSkin,0,2,-13,7,10,8);
+creaturePart(new R.SphereGeometry(1,18,14),creatureSkin,0,8,-20,8,5,9);
+creaturePart(new R.ConeGeometry(4,9,10),creatureSkin,0,8,2,1,1,1);
+creaturePart(new R.ConeGeometry(3,8,10),creatureSkin,0,4,22,1,1,1);
+for(const side of[-1,1]){
+ creaturePart(new R.SphereGeometry(1,10,8),creatureEye,side*5,9,-25,.9,.9,.9);
+ creaturePart(new R.ConeGeometry(3,8,8),creatureSkin,side*8,-1,2,1,1,1).rotation.z=side*.65;
+}
+scene.add(seaCreature);seaCreature.visible=false;
+const octopus=new R.Group(),octoArms=[],octoSkin=new R.MeshStandardMaterial({color:0x743c82,roughness:.36,metalness:.1}),suckerMat=new R.MeshBasicMaterial({color:0xffbd78}),octoEye=new R.MeshStandardMaterial({color:0xf5ebd7,roughness:.2});
+function creatureMesh(group,geo,mat,x,y,z,sx,sy,sz){const m=new R.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);group.add(m);return m}
+creatureMesh(octopus,new R.SphereGeometry(1,24,18),octoSkin,0,9,0,15,12,18);
+creatureMesh(octopus,new R.SphereGeometry(1,20,16),octoSkin,0,3,-4,12,8,14);
+for(const side of[-1,1]){
+ creatureMesh(octopus,new R.SphereGeometry(1,12,10),octoEye,side*6,12,-12,2.4,2.8,2);
+ creatureMesh(octopus,new R.SphereGeometry(1,8,8),new R.MeshBasicMaterial({color:0x10151c}),side*6,12,-13.7,.8,1.3,.7);
+}
+for(let i=0;i<8;i++){
+ const angle=i*Math.PI/4,arm=new R.Group(),phase=i*Math.PI/4,segments=6,len=13;
+ for(let j=0;j<segments;j++){
+  const y0=1+Math.sin(j*.8+phase)*2,y1=1+Math.sin((j+1)*.8+phase)*2;
+  const start=new R.Vector3(Math.cos(angle)*len*j,y0,Math.sin(angle)*len*j),end=new R.Vector3(Math.cos(angle)*len*(j+1),y1,Math.sin(angle)*len*(j+1)),delta=end.clone().sub(start);
+  const link=new R.Mesh(new R.CylinderGeometry(1.4,3.2,delta.length()+.5,8),octoSkin);
+  link.position.copy(start).add(end).multiplyScalar(.5);link.quaternion.setFromUnitVectors(new R.Vector3(0,1,0),delta.normalize());arm.add(link);
+  if(j>0&&j%2===0){const sucker=new R.Mesh(new R.SphereGeometry(1,8,6),suckerMat);sucker.position.copy(start);sucker.scale.set(1.7,.65,1.7);arm.add(sucker)}
+ }
+ octopus.add(arm);octoArms.push({arm,phase});
+}
+scene.add(octopus);octopus.visible=false;
+const bloop=new R.Group(),bloopSkin=new R.MeshStandardMaterial({color:0x254e63,roughness:.4,metalness:.15}),bloopBelly=new R.MeshStandardMaterial({color:0x98b5ad,roughness:.7});
+creatureMesh(bloop,new R.SphereGeometry(1,28,20),bloopSkin,0,0,2,26,12,58);
+creatureMesh(bloop,new R.SphereGeometry(1,20,16),bloopSkin,0,3,-42,20,9,20);
+creatureMesh(bloop,new R.SphereGeometry(1,20,16),bloopBelly,0,-5,-38,17,5,21);
+creatureMesh(bloop,new R.ConeGeometry(7,18,12),bloopSkin,0,17,-2,1,1,1);
+creatureMesh(bloop,new R.ConeGeometry(6,14,10),bloopSkin,0,5,56,1,1,1);
+for(const side of[-1,1]){
+ creatureMesh(bloop,new R.ConeGeometry(10,4,8),bloopSkin,side*10,1,57,1,1,1).rotation.z=side*.3;
+ creatureMesh(bloop,new R.SphereGeometry(1,10,8),creatureEye,side*16,6,-53,1.4,1.4,1.4);
+}
+scene.add(bloop);bloop.visible=false;
+const CREATURE_MODELS={serpent:seaCreature,octopus,bloop};
+function hideCreatures(){for(const creature of Object.values(CREATURE_MODELS))creature.visible=false}
+
+/* ---------- ships ---------- */
+function hull(L,W,dr,fb,col){const s=new R.Shape(),w=W/2,bl=L*.26;s.moveTo(-w,-L/2);s.lineTo(-w,L/2-bl);s.quadraticCurveTo(-w*.9,L/2-bl*.2,0,L/2);s.quadraticCurveTo(w*.9,L/2-bl*.2,w,L/2-bl);s.lineTo(w,-L/2);s.closePath();
+ const g=new R.ExtrudeGeometry(s,{depth:dr+fb,bevelEnabled:false});g.rotateX(-PI/2);g.translate(0,-dr,0);return new R.Mesh(g,new R.MeshStandardMaterial({color:col,roughness:.5,metalness:.2,side:R.DoubleSide}))}
+function buildShip(kind){
+ const k=SPEC[kind],g=new R.Group(),L=k.L,W=k.W,col=COL[kind];
+ const Mt=(c,ro,me)=>new R.MeshStandardMaterial({color:c,roughness:ro===undefined?.5:ro,metalness:me||0}),white=Mt(0xf2f4f7),win=new R.MeshBasicMaterial({color:0xffe9a8}),acc=Mt(col),dk=Mt(0x14202e,.1,.9);
+ const add=(w,h,d,x,y,z,m)=>{const o=new R.Mesh(new R.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o},cyl=(a,b,h,x,y,z,m)=>{const o=new R.Mesh(new R.CylinderGeometry(a,b,h,16),m);o.position.set(x,y,z);g.add(o);return o};
+ if(kind==='cruise'||kind==='mega'){const T=kind==='mega'?7:5,dr=kind==='mega'?5:3.5,fb=kind==='mega'?8:6.5;
+  g.add(hull(L,W,dr,fb,0x1a2740));add(W*.98,1,L*.82,0,fb-.5,0,acc);
+  for(let i=0;i<T;i++){const w=W*(.92-.04*i),l=L*(.66-.045*i),y=fb+1.48+i*2.98,z=L*.08+i*L*.012;add(w,3.05,l,0,y,z,white);for(const s of[-1,1])add(.12,.9,l*.92,s*(w/2+.02),y+.2,z,win)}
+  add(W*.8,3.05,L*.13,0,fb+1.5+3*2+1.5,-L*.22,white);add(W*.82,.8,L*.12,0,fb+1.5+3*2+1.8,-L*.22,dk);
+  cyl(W*.13,W*.16,7,0,fb+3*T+3.5,L*.12,acc);if(kind==='mega')cyl(W*.13,W*.16,7,0,fb+3*T+3.5,L*.26,acc);
+  for(const s of[-1,1])for(let z=-6;z<=14;z+=10)add(2.4,1.2,5,s*(W*.44),fb+3.4,L*.08+z,Mt(0xff7a1a));
+ }else if(kind==='cargo'){const dr=4,fb=5;g.add(hull(L,W,dr,fb,0x7a1f1f));add(W*1.02,.8,L*.94,0,fb-.4,0,Mt(0x1a1a1a));
+  const cs=[0xc0392b,0x2e86c1,0xd4ac0d,0x27ae60,0xe67e22,0x7d3c98];
+  for(let c=-1;c<=1;c++)for(let r=0;r<9;r++){const t=1+Math.floor(Math.random()*3);for(let j=0;j<t;j++)add(3.35,2.65,6.45,c*3.28,fb+1.325+j*2.58,-L*.32+r*6.35,Mt(cs[Math.floor(Math.random()*6)],.7))}
+  add(W*.85,13,9,0,fb+6.5,L*.39,white);add(W*.88,1,5,0,fb+11,L*.36,dk);add(W*.9,2,10,0,fb+14,L*.39,white);cyl(1.8,2.2,6,0,fb+17,L*.42,acc);
+ }else{const dr=1,fb=1.8;g.add(hull(L,W,dr,fb,0xf4f6f8));add(W*1.02,.4,L*.92,0,fb-.2,0,acc);
+  add(W*.78,2,L*.5,0,fb+1,L*.06,white);add(W*.6,1.8,L*.3,0,fb+2.9,L*.12,white);for(const s of[-1,1]){add(.1,.7,L*.46,s*(W*.39+.02),fb+1.2,L*.06,dk);add(.1,.6,L*.26,s*(W*.3+.02),fb+3,L*.12,dk)}
+  add(W*.5,.4,L*.22,0,fb+4,L*.14,white);cyl(.08,.08,7,0,fb+7.5,L*.14,Mt(0x888888));add(1.2,.15,.15,0,fb+10.7,L*.14,Mt(0x888888))}
+ g.userData.door=[W/2+.2,0];return g}
+const traffic=[];
+const trafficKinds=['yacht','yacht','cargo','cruise','yacht','cargo','mega','cruise','yacht','cargo'];
+for(let i=0;i<trafficKinds.length;i++){
+ let cx=0,cz=0,placed=false;
+ for(let attempt=0;attempt<400&&!placed;attempt++){
+  cx=(rng()-.5)*10400;cz=(rng()-.5)*11600;
+  const clearPorts=PORTS.every(p=>Math.hypot(p.x-cx,p.z-cz)>1050);
+  const clearIslands=OBS.every(o=>Math.hypot(o.x-cx,o.z-cz)>o.r+420);
+  const clearShips=traffic.every(v=>Math.hypot(v.cx-cx,v.cz-cz)>850);
+  placed=clearPorts&&clearIslands&&clearShips;
+ }
+ if(!placed)throw new Error('Unable to place ocean traffic vessel');
+ const kind=trafficKinds[i],group=buildShip(kind),scale=kind==='yacht'?.9:kind==='cargo'?.48:kind==='cruise'?.38:.3;
+ group.scale.setScalar(scale);group.rotation.order='YXZ';scene.add(group);
+ traffic.push({group,cx,cz,radius:130+rng()*120,phase:rng()*Math.PI*2,rate:(.008+rng()*.007)*(i%2?-1:1),h:0,x:cx,z:cz});
+}
+function showShip(){if(model)scene.remove(model);K=SPEC[S.ship];model=buildShip(S.ship);model.rotation.order='YXZ';scene.add(model);const p=PORTS[save.at],r=ringPos(p);P={x:r.x,z:r.z,y:0,h:p.h,v:0,yr:0};placeShip()}
+function placeShip(){const f=[-Math.sin(P.h),-Math.cos(P.h)],r=[Math.cos(P.h),-Math.sin(P.h)],L=K.L*.4,w=K.W*.5;
+ const hb=wh(P.x+f[0]*L,P.z+f[1]*L),hs=wh(P.x-f[0]*L,P.z-f[1]*L),hp=wh(P.x-r[0]*w,P.z-r[1]*w),ht=wh(P.x+r[0]*w,P.z+r[1]*w);
+ P.y=(hb+hs+hp+ht)/4+.25;model.position.set(P.x,P.y,P.z);model.rotation.set(Math.atan2(hb-hs,L*2)*.9,P.h,Math.atan2(ht-hp,w*2)-P.yr*.7)}
+/* bridge view */
+const cock=new R.Group(),dm=new R.MeshStandardMaterial({color:0x2a1d12,roughness:.6}),wheel=new R.Group();
+{const b=(w,h,d,x,y,z,p)=>{const m=new R.Mesh(new R.BoxGeometry(w,h,d),dm);m.position.set(x,y,z);p.add(m)};b(3.6,.8,.8,0,-1.1,-1.4,cock);
+ const t=new R.Mesh(new R.TorusGeometry(.42,.05,8,24),dm);wheel.add(t);for(let i=0;i<4;i++){const s=new R.Mesh(new R.BoxGeometry(.9,.05,.05),dm);s.rotation.z=i*PI/4;wheel.add(s)}
+ wheel.position.set(0,-.55,-1.1);wheel.rotation.x=.5;cock.add(wheel);cock.visible=false;cam.add(cock);scene.add(cam)}
+
+/* ---------- map ---------- */
+const WB={x0:-6200,x1:6200,z0:-7300,z1:6500};
+function drawMap(cv,lab){
+ const c=cv.getContext('2d'),W=cv.width,Hh=cv.height,s=Math.min(W/(WB.x1-WB.x0),Hh/(WB.z1-WB.z0)),ox=(W-(WB.x1-WB.x0)*s)/2,oy=(Hh-(WB.z1-WB.z0)*s)/2,mx=x=>ox+(x-WB.x0)*s,my=z=>oy+(z-WB.z0)*s;
+ c.fillStyle='#0a2236';c.fillRect(0,0,W,Hh);c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=1;for(let v=-6000;v<=6000;v+=2000){c.beginPath();c.moveTo(mx(v),0);c.lineTo(mx(v),Hh);c.stroke();c.beginPath();c.moveTo(0,my(v));c.lineTo(W,my(v));c.stroke()}
+ c.fillStyle='#2e6b52';for(const o of OBS){c.beginPath();c.arc(mx(o.x),my(o.z),Math.max(2,o.r*s*1.15),0,7);c.fill()}
+ const live=S.mode!=='menu',src=live?P:ringPos(PORTS[save.at]);
+ if(S.dest>=0){const d=ringPos(PORTS[S.dest]);c.setLineDash([6,6]);c.strokeStyle='#5fe3ff';c.lineWidth=2;c.beginPath();c.moveTo(mx(src.x),my(src.z));c.lineTo(mx(d.x),my(d.z));c.stroke();c.setLineDash([])}
+ PORTS.forEach((p,i)=>{const x=mx(p.x),y=my(p.z);c.fillStyle=i===S.dest?'#5fe3ff':i===save.at?'#6dff9c':'#ffd36b';c.beginPath();c.arc(x,y,lab?7:4,0,7);c.fill();c.strokeStyle='#000';c.lineWidth=1.5;c.stroke();
+  if(lab){c.font='600 13px Chakra Petch,sans-serif';c.fillStyle='#fff';c.fillText(p.n,x+11,y+4)}});
+ if(S.creature>0){const x=mx(S.creatureX),y=my(S.creatureZ),radius=Math.max(lab?12:6,(S.creatureRadius+K.L*.35)*s);c.fillStyle='rgba(255,87,73,.18)';c.strokeStyle='#ff786b';c.lineWidth=2;c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fill();c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(x,y,lab?5:3,0,Math.PI*2);c.fill();if(lab){c.font='600 12px Chakra Petch,sans-serif';c.fillText(S.creatureType==='octopus'?'GIANT OCTOPUS':S.creatureType==='bloop'?'BLOOP':'SEA CREATURE',x+radius+7,y+4)}}
+ traffic.forEach(v=>{c.save();c.translate(mx(v.x),my(v.z));c.rotate(-v.h);c.fillStyle='#a9dce8';c.beginPath();c.moveTo(0,-(lab?7:4));c.lineTo(lab?5:3,lab?5:3);c.lineTo(lab?-5:-3,lab?5:3);c.closePath();c.fill();c.restore()});
+ if(live){c.save();c.translate(mx(P.x),my(P.z));c.rotate(-P.h);c.fillStyle='#fff';c.strokeStyle='#000';c.beginPath();c.moveTo(0,-10);c.lineTo(6,7);c.lineTo(-6,7);c.closePath();c.fill();c.stroke();c.restore()}
+ M={mx,my,s}}
+function mapClick(e){const cv=e.target,r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/r.width,y=(e.clientY-r.top)*cv.height/r.height;let b=-1,bd=30;
+ PORTS.forEach((p,i)=>{const d=Math.hypot(M.mx(p.x)-x,M.my(p.z)-y);if(d<bd&&i!==save.at){bd=d;b=i}});if(b>=0){S.dest=b;mapInfo()}}
+$('mm').addEventListener('click',e=>{mapClick(e);drawMap($('mm'),true)});
+function pay(di){const a=ringPos(PORTS[save.at]),b=ringPos(PORTS[di]);return{d:Math.hypot(a.x-b.x,a.z-b.z),est:0}}
+function mapInfo(){const m=$('minfo'),start=$('go');if(S.dest<0){m.textContent='Click a port on the map to set your destination.';start.disabled=true;start.classList.add('hide');return}
+ const d=pay(S.dest).d,pr=Math.round((K.base+K.pax*K.per)*d/3000);m.innerHTML=`<b style="color:#5fe3ff">${PORTS[S.dest].n}</b> · ${(d/1000).toFixed(1)} km · about ${Math.round(d/K.max/60*10)/10} min at full speed · pays about <b style="color:#ffd36b">$${pr.toLocaleString()}</b>`;start.disabled=false;start.classList.remove('hide')}
+
+/* ---------- UI flow ---------- */
+function renderMenu(s){$('money').textContent='$'+save.money.toLocaleString();let h='';$('mm').classList.toggle('hide',s!==2);
+ if(s===1){$('mt').textContent=`Docked at ${PORTS[save.at].n}. Choose your ship`;
+  for(const k in SPEC){const p=SPEC[k],own=save.owned.includes(k);h+=`<div class="card ${S.ship===k&&own?'sel':''}" onclick="pick('${k}')"><h3>${p.name}</h3><p>${p.d}</p><p class="pr">${own?'Owned':save.money>=p.price?'Buy for $'+p.price.toLocaleString():'Locked · $'+p.price.toLocaleString()}</p></div>`}
+  $('minfo').textContent='Sail safely between ports to earn money for bigger ships.';$('mfoot').innerHTML=''}
+ else{$('mt').textContent='Choose your destination dock';S.dest=-1;drawMap($('mm'),true);$('mfoot').innerHTML='<button id="go" onclick="go()" disabled>Start Career</button><button class="g" onclick="renderMenu(1)">Back</button>';mapInfo()}
+ $('cards').innerHTML=h}
+function begin(){$('start').classList.add('hide');$('menu').classList.remove('hide')}
+addEventListener('keydown',e=>{if((e.code==='Enter')&&!$('start').classList.contains('hide'))begin()});
+function pick(k){const p=SPEC[k];if(!save.owned.includes(k)){if(save.money<p.price)return;save.money-=p.price;save.owned.push(k);store()}S.ship=k;showShip();renderMenu(2)}
+function warn(t,c,s){const w=$('warn');w.textContent=t;w.className=c||'';S.wT=s||4}
+function setBanner(t,c){if(bTxt!==t){bTxt=t;const b=$('banner');b.textContent=t;b.className=c}}
+let hornAudio=null,hornCooldown=0;
+function soundHorn(){
+ if(S.mode==='menu'||S.mode==='end')return;
+ const AudioContextType=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextType){warn('Audio is not available in this browser.','info',3);return}
+ if(!hornAudio)hornAudio=new AudioContextType();
+ if(hornAudio.state==='suspended')hornAudio.resume();
+ const now=hornAudio.currentTime;if(now<hornCooldown)return;hornCooldown=now+1.7;
+ const filter=hornAudio.createBiquadFilter(),envelope=hornAudio.createGain();
+ filter.type='lowpass';filter.frequency.setValueAtTime(620,now);filter.connect(envelope);
+ envelope.gain.setValueAtTime(.0001,now);envelope.gain.exponentialRampToValueAtTime(.3,now+.08);
+ envelope.gain.setValueAtTime(.3,now+1.05);envelope.gain.exponentialRampToValueAtTime(.0001,now+1.5);envelope.connect(hornAudio.destination);
+ for(const [frequency,type] of[[110,'sawtooth'],[146.8,'triangle']]){
+  const osc=hornAudio.createOscillator(),level=hornAudio.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(frequency,now);level.gain.value=.42;
+  osc.connect(level);level.connect(filter);osc.start(now);osc.stop(now+1.55);
+ }
+}
+function go(){K=SPEC[S.ship];Object.assign(S,{mode:'boarding',thr:0,rud:0,storm:0,sf:0,fog:0,ff:0,wave:0,creature:0,creatureType:'serpent',creatureRadius:28,nDis:0,disT:999,wT:0,t:0,ts:1,cockpit:false,sailT:0});hideCreatures();showShip();
+ walkers.forEach(w=>scene.remove(w));walkers=[];boarded=spawned=boardT=0;N=S.ship==='cargo'?14:Math.max(1,K.pax);
+ const r=ringPos(PORTS[S.dest]);AMP=.35;$('menu').classList.add('hide');$('result').classList.add('hide');$('hud').classList.remove('hide');$('warn').className='hide';cock.visible=false;$('ts').textContent=''}
+function toMenu(){S.mode='menu';S.storm=0;S.wave=0;S.creature=0;hideCreatures();$('result').classList.add('hide');$('hud').classList.add('hide');$('menu').classList.remove('hide');showShip();model.visible=true;renderMenu(1)}
+function result(title,lines,total,good){S.mode='end';$('hud').classList.add('hide');cock.visible=false;model.visible=true;$('bigmap').classList.add('hide');
+ $('rb').innerHTML=`<h2 style="color:${good?'#6dff9c':'#ff6b6b'}">${title}</h2>`+lines.map(l=>`<div><span>${l[0]}</span><span>${l[1]}</span></div>`).join('')+`<div class="t"><span>Earned</span><span>$${total.toLocaleString()}</span></div><button onclick="toMenu()">Back to port</button>`;$('result').classList.remove('hide')}
+function crash(w){result('Ship lost',[[w,'']],0,false);S.flash=1}
+function docked(){const v=Math.abs(P.v),q=v<2.5?['Perfect docking',1.3]:v<4?['Smooth docking',1]:['Rough docking',.7],d=pay(S.dest).d,base=Math.round((K.base+K.pax*K.per)*d/3000),bonus=S.nDis*400,tot=Math.round(base*q[1]+bonus);
+ save.money+=tot;save.at=S.dest;store();S.mode='moored';result(`${q[0]} at ${PORTS[S.dest].n}`,[['Distance',(d/1000).toFixed(1)+' km'],['Fare',`$${base.toLocaleString()}`],['Docking quality',`×${q[1]}`],['Weather bonus',`$${bonus}`]],tot,true)}
+function toggleMap(){if(S.mode==='menu'||S.mode==='end')return;$('bigmap').classList.toggle('hide')}
+
+/* ---------- input ---------- */
+const keys={};
+addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
+ if(e.code==='KeyC'&&S.mode!=='menu'&&S.mode!=='end')S.cockpit=!S.cockpit;if(e.code==='KeyM')toggleMap();
+ if(e.code==='KeyH'&&!e.repeat&&S.mode!=='menu'&&S.mode!=='end')soundHorn();
+ if(e.code==='KeyT'&&S.mode==='sail'){S.ts=S.ts===1?3:1;$('ts').textContent=S.ts>1?' TIME ×3':''}});
+addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+
+/* ---------- simulation ---------- */
+function board(dt){
+ const p=PORTS[save.at],cargo=S.ship==='cargo';boardT+=dt;const iv=cargo?.7:K.pax>20?.18:.6;
+ if(spawned<N&&boardT>spawned*iv){spawned++;const w=new R.Group();
+  if(cargo){const b=new R.Mesh(new R.BoxGeometry(3.3,2.6,6.4),new R.MeshStandardMaterial({color:[0xc0392b,0x2e86c1,0xd4ac0d,0x27ae60][spawned%4]}));w.add(b)}
+  else{const b=new R.Mesh(new R.CylinderGeometry(.27,.3,1.1,10),new R.MeshStandardMaterial({color:new R.Color().setHSL(Math.random(),.5,.45)}));b.position.y=.75;const hd=new R.Mesh(new R.SphereGeometry(.21,10,8),new R.MeshStandardMaterial({color:0xe0b08a}));hd.position.y=1.5;w.add(b,hd)}
+  const lx=cargo?30:28,lz=cargo?58:-30+(Math.random()-.5)*30,c=Math.cos(p.h),s=Math.sin(p.h);w.position.set(p.x+lx*c+lz*s,3.05,p.z-lx*s+lz*c);w.userData.s=w.position.clone();scene.add(w);walkers.push(w)}
+ const d=model.localToWorld(new R.Vector3(model.userData.door[0],0,0));d.y=3.05;
+ walkers=walkers.filter(w=>{const dx=d.x-w.position.x,dz=d.z-w.position.z,l=Math.hypot(dx,dz);
+  if(l<(cargo?4:1.3)){scene.remove(w);boarded++;return false}const sp=(cargo?9:3.4)*dt;w.position.x+=dx/l*sp;w.position.z+=dz/l*sp;
+  if(cargo){const tot=Math.hypot(d.x-w.userData.s.x,d.z-w.userData.s.z);w.position.y=3.05+Math.sin(Math.min(1,1-l/tot)*PI)*22+1.5}else{w.position.y=3.05+Math.abs(Math.sin(T*9+w.id))*.07;w.rotation.y=Math.atan2(dx,dz)}return true});
+ $('pb').style.width=boarded/N*100+'%';$('pt').textContent=cargo?`Loading containers ${boarded} / ${N}`:`Boarding passengers ${boarded} / ${N}`;
+ if(boarded>=N){S.mode='sail';S.disT=40+Math.random()*30;AMP=1;warn('All aboard! Follow the arrow to '+PORTS[S.dest].n+'. Keep clear of islands and quays.','info',7)}}
+function sail(dt){
+ if(keys.KeyW)S.thr=Math.min(1,S.thr+dt*.35);if(keys.KeyS)S.thr=Math.max(-.3,S.thr-dt*.35);if(keys.Space)S.thr=0;
+ const ri=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0);S.rud+=(ri-S.rud)*Math.min(1,dt*2.5);
+ const tv=S.thr*K.max*(S.thr<0?.6:1);P.v+=(tv-P.v)*Math.min(1,dt*K.k*(Math.abs(tv)<Math.abs(P.v)?1.5:1)*(keys.Space?2.5:1));
+ if(S.wave>0){const rough=Math.min(1,(24-S.wave)/4,S.wave/4);P.v+=Math.sin(T*2.3)*rough*dt*1.1}
+ P.yr+=(S.rud*K.turn*Math.min(1,Math.abs(P.v)/(K.max*.3))*(P.v<0?-1:1)-P.yr)*Math.min(1,dt*1.2);P.h+=P.yr*dt;
+ P.x+=-Math.sin(P.h)*P.v*dt;P.z+=-Math.cos(P.h)*P.v*dt;
+ if(Math.abs(P.x)>6800||P.z<-8000||P.z>7500){let d=Math.atan2(P.x,P.z)-P.h;d=Math.atan2(Math.sin(d),Math.cos(d));P.h+=d*dt*.6;if(S.wT<=0)warn('Leaving the sea lanes. Turn back.','info',2)}
+ for(const o of OBS)if(Math.hypot(P.x-o.x,P.z-o.z)<o.r+K.W*.3)return crash('Ran aground on an island');
+ for(const p of PORTS){const dx=P.x-p.x,dz=P.z-p.z,c=Math.cos(p.h),s=Math.sin(p.h),lx=dx*c-dz*s,lz=dx*s+dz*c;if(Math.abs(lx)<14&&Math.abs(lz)<105)return crash('Hit the quay of '+p.n)}
+ const rp=ringPos(PORTS[S.dest]),d=Math.hypot(P.x-rp.x,P.z-rp.z);
+ if(d<34){if(Math.abs(P.v)<5)return docked();else if(S.wT<=0)warn('Too fast! Slow below 5 m/s to dock (S / Space).','',2)}
+ S.sailT+=dt}
+function weather(dt){
+ if(S.mode==='sail'&&S.disT<900){S.disT-=dt;if(S.disT<=0){S.nDis++;S.disT=50+Math.random()*30;
+  const event=Math.random();
+  if(event<.3){S.storm=40;S.lt=1;warn('STORM! Heavy waves and lightning. Hold your course.','',6)}
+  else if(event<.52){S.fog=40;warn('DENSE FOG. Use the map (M) and the arrow.','',6)}
+  else if(event<.78){S.wave=24;warn('ROGUE WAVES! Brace for rough water and steer carefully.','',6)}
+  else{
+   const fx=-Math.sin(P.h),fz=-Math.cos(P.h),rx=Math.cos(P.h),rz=-Math.sin(P.h),side=Math.random()<.5?-1:1;
+   const types=['serpent','octopus','bloop'];S.creatureType=types[Math.floor(Math.random()*types.length)];
+   S.creatureRadius=S.creatureType==='octopus'?78:S.creatureType==='bloop'?64:28;
+   const ahead=S.creatureRadius+K.L*.35+160;
+   S.creatureX=P.x+fx*ahead+rx*side*(K.W*2+S.creatureRadius*.4);S.creatureZ=P.z+fz*ahead+rz*side*(K.W*2+S.creatureRadius*.4);S.creatureH=P.h+PI;S.creature=24;
+   hideCreatures();CREATURE_MODELS[S.creatureType].visible=true;
+   warn(S.creatureType==='octopus'?'GIANT OCTOPUS ahead! Steer wide around its tentacles.':S.creatureType==='bloop'?'BLOOP detected! Give the huge creature plenty of room.':'A SEA CREATURE is surfacing nearby! Steer clear.','',6)
+  }}}
+ if(S.storm>0){S.storm-=dt;if(S.storm<=0)warn('Storm cleared','ok',3)}if(S.fog>0){S.fog-=dt;if(S.fog<=0)warn('Fog lifting','ok',3)}
+ if(S.wave>0){S.wave-=dt;if(S.wave<=0){S.wave=0;warn('The rough waves have passed.','ok',3)}}
+ if(S.creature>0){
+  S.creature-=dt;const dx=P.x-S.creatureX,dz=P.z-S.creatureZ,d=Math.hypot(dx,dz);
+  if(d<S.creatureRadius+K.L*.35+K.W*.5){P.v*=.45;S.thr*=.55;S.creature=0;hideCreatures();warn(S.creatureType==='octopus'?'The octopus grabbed the ship! Speed reduced.':S.creatureType==='bloop'?'Bloop slammed the ship! Speed reduced.':'The creature struck the hull! Speed reduced.','',6)}
+  else if(d>0){S.creatureX+=dx/d*5*dt;S.creatureZ+=dz/d*5*dt;S.creatureH=Math.atan2(-dx,-dz)}
+  if(S.creature<=0)hideCreatures();
+ }
+ if(S.sf>.6){S.lt-=dt;if(S.lt<0){S.flash=1;S.lt=1+Math.random()*3}}
+ S.flash=Math.max(0,S.flash-dt*3);S.wT-=dt;if(S.wT<=0)$('warn').className='hide'}
+function step(dt){if(S.mode==='boarding'){board(dt);S.flash=Math.max(0,S.flash-dt*3);return}if(S.mode==='sail'){const d=dt*S.ts;S.t+=d;sail(d);if(S.mode==='sail')weather(d)}}
+
+/* ---------- render ---------- */
+const tp=new R.Vector3(),tmpC=new R.Color();let camInit=false,oa=0;
+function render(dt){
+ S.sf+=((S.storm>0?1:0)-S.sf)*Math.min(1,dt*.5);S.ff+=((S.fog>0?1:0)-S.ff)*Math.min(1,dt*.5);const sf=S.sf,ff=S.ff,u=sky.material.uniforms;
+ const rough=S.wave>0?Math.min(1,(24-S.wave)/4,S.wave/4):0;
+ AMP+=((S.mode==='sail'?1+sf*2.6+rough*2.8:.35)-AMP)*Math.min(1,dt*.6);oU.amp.value=AMP;oU.t.value=T;
+ u.top.value.lerpColors(C.nt,C.st,Math.max(sf,ff)).lerp(C.w,S.flash*.7);u.mid.value.lerpColors(C.nm,C.sm,sf).lerp(C.fg,ff).lerp(C.w,S.flash*.5);u.bot.value.lerpColors(C.nb,C.sb,sf).lerp(C.fg,ff).lerp(C.w,S.flash*.4);
+ scene.fog.color.copy(u.bot.value);const fd=.0007+sf*.0006+ff*.0045;scene.fog.density=fd;oU.fogD.value=fd;oU.fogc.value.copy(u.bot.value);
+ oU.deep.value.lerpColors(tmpC.set(0x06324d),C.st,sf*.7);hemi.intensity=.95-sf*.45-ff*.3+S.flash*1.4;sun.intensity=1.5-sf*1.2-ff*.8;
+ cloudMat.color.lerpColors(tmpC.set(0xffe6cf),C.sb.clone().multiplyScalar(.55),sf);$('flash').style.opacity=S.flash*.55;
+ if(model)placeShip();sky.position.copy(cam.position);
+ for(const v of traffic){
+  const a=v.phase+T*v.rate,dx=-Math.sin(a)*v.radius*v.rate,dz=Math.cos(a)*v.radius*v.rate;
+  v.x=v.cx+Math.cos(a)*v.radius;v.z=v.cz+Math.sin(a)*v.radius;v.h=Math.atan2(-dx,-dz);
+  v.group.position.set(v.x,wh(v.x,v.z)+.25,v.z);v.group.rotation.set(0,v.h,Math.sin(T*1.4+v.phase)*.025);
+ }
+ const activeCreature=CREATURE_MODELS[S.creatureType]||seaCreature;
+ for(const creature of Object.values(CREATURE_MODELS))creature.visible=S.creature>0&&creature===activeCreature;
+ if(S.creature>0){
+  activeCreature.position.set(S.creatureX,wh(S.creatureX,S.creatureZ)+1+Math.sin(T*3)*1.5,S.creatureZ);
+  activeCreature.rotation.set(0,S.creatureH,Math.sin(T*1.7)*.07);
+  if(S.creatureType==='octopus')for(const a of octoArms){a.arm.rotation.x=Math.sin(T*2+a.phase)*.08;a.arm.rotation.z=Math.cos(T*1.5+a.phase)*.06}
+ }
+ ocean.position.set(Math.round(cam.position.x/GS)*GS,0,Math.round(cam.position.z/GS)*GS);oU.off.value.set(ocean.position.x,ocean.position.z);
+ const m=S.mode,fx=-Math.sin(P.h),fz=-Math.cos(P.h),rx=Math.cos(P.h),rz=-Math.sin(P.h);
+ if(m==='menu'){oa+=dt*.18;const r=K.cam*.9;cam.position.set(P.x+Math.cos(oa)*r,K.L*.28+6,P.z+Math.sin(oa)*r);cam.lookAt(P.x,K.L*.08,P.z);model.visible=true}
+ else if(m==='boarding'){const l=K.L;cam.position.set(P.x-rx*l*.9+fx*l*.7,l*.22+6,P.z-rz*l*.9+fz*l*.7);cam.lookAt(P.x+rx*l*.35,5,P.z+rz*l*.35)}
+ else if(S.cockpit&&m!=='end'){cock.visible=true;const c=K.cp;cam.position.copy(model.localToWorld(new R.Vector3(c[0],c[1],c[2])));cam.quaternion.copy(model.quaternion);wheel.rotation.z=-S.rud*1.6}
+ else if(m!=='end'){cock.visible=false;const d=K.cam;tp.set(P.x-fx*d,d*.3+AMP*2,P.z-fz*d);if(!camInit){cam.position.copy(tp);camInit=true}else cam.position.lerp(tp,1-Math.exp(-dt*3));
+  cam.lookAt(P.x+fx*d*.5,K.L*.1,P.z+fz*d*.5)}
+ if(m==='boarding'||m==='menu')camInit=false;
+ cam.position.y=Math.max(cam.position.y,wh(cam.position.x,cam.position.z)+3);
+ if(m==='sail'&&sf>.1){cam.position.x+=(Math.random()-.5)*.6*sf;cam.position.y+=(Math.random()-.5)*.6*sf}
+ rain.visible=sf>.15;if(rain.visible){rain.material.opacity=.55*sf;const cp=cam.position;for(let i=0;i<RN;i++){rOff[i*3+1]-=dt*95;if(rOff[i*3+1]<-45)rOff[i*3+1]+=90;const x=cp.x+rOff[i*3],y=cp.y+rOff[i*3+1],z=cp.z+rOff[i*3+2];rPos.set([x,y,z,x-.6,y+5,z+.4],i*6)}rainG.attributes.position.needsUpdate=true}
+ /* wake */
+ wakeT-=dt;if(m==='sail'&&Math.abs(P.v)>1.5&&wakeT<=0){wakeT=.12;const w=wake.find(q=>q.userData.l<=0);if(w){w.userData.l=7;w.visible=true;w.position.set(P.x-fx*K.L*.42+(Math.random()-.5)*2,.35,P.z-fz*K.L*.42+(Math.random()-.5)*2);w.scale.setScalar(K.W*.8)}}
+ for(const w of wake)if(w.userData.l>0){w.userData.l-=dt;w.scale.addScalar(dt*K.W*.3);w.material.opacity=Math.max(0,w.userData.l/7*.45);w.position.y=.3+wh(w.position.x,w.position.z)*.8;if(w.userData.l<=0)w.visible=false}
+ /* dest ring */
+ const dp=m==='menu'?null:(m==='boarding'||m==='sail'||m==='moored'?PORTS[S.dest]:null);ring.visible=ringBeam.visible=!!dp;
+ if(dp){const rp=ringPos(dp);ring.position.set(rp.x,.6+wh(rp.x,rp.z),rp.z);ringBeam.position.set(rp.x,30,rp.z);ring.material.opacity=.55+.35*Math.sin(T*4)}
+ /* HUD */
+ if(m!=='menu'&&m!=='end'){let lb=['BOARDING','b-amber'];if(m==='boarding')lb=S.ship==='cargo'?['LOADING CARGO','b-amber']:['BOARDING','b-amber'];
+  else{const rp=ringPos(PORTS[S.dest]),d=Math.hypot(P.x-rp.x,P.z-rp.z);lb=d<450?['APPROACHING DOCK','b-amber']:S.sf>.5?['STORM AT SEA','b-cyan']:S.ff>.5?['FOG AT SEA','b-cyan']:['SAILING','b-green'];
+   $('dst').textContent=(d/1000).toFixed(2);$('dn').textContent='to '+PORTS[S.dest].n;let rel=Math.atan2(rp.x-P.x,-(rp.z-P.z))+P.h;$('arrow').style.transform=`rotate(${rel}rad)`;
+   if(m==='sail'&&(S.wT<=0)&&d<450&&Math.abs(P.v)>8)warn('Close to the dock. Cut the throttle!','info',2)}
+  setBanner(lb[0],lb[1]);$('spd').textContent=Math.round(Math.abs(P.v)*1.94);$('thr').style.width=Math.max(0,S.thr)*100+'%';$('hdg').textContent=Math.round(((-P.h*180/PI)%360+360)%360);$('mon').textContent='$'+save.money.toLocaleString();$('prog').style.display=m==='boarding'?'block':'none';
+  drawMap($('mini'),false);if(!$('bigmap').classList.contains('hide'))drawMap($('bm'),true)}
+ renderer.render(scene,cam)}
+let last=performance.now();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;step(dt);render(dt)}
+showShip();renderMenu(1);requestAnimationFrame(loop);
+</script></body></html>
